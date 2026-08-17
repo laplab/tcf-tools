@@ -12,7 +12,7 @@ with open(local_path, 'r') as f:
 content_b64 = base64.b64encode(bytes(content, 'utf-8'))
 
 c = connect()
-handle = unwrap(c.FileSystem.open(remote_path, 2, {}))
+handle = unwrap(c.FileSystem.open(remote_path, 10, {}))
 unwrap(c.FileSystem.write(handle, 0, content_b64))
 
 unwrap(c.FileSystem.close(handle))
